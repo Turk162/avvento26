@@ -1,0 +1,98 @@
+:root{
+  color-scheme:dark;
+  --n0:#33457f;--n1:#5468a6;--n2:#7489c4;--n3:#93a7da;--n4:#b4c5ec;--n5:#d8e3fb;
+  --muro:#e3e8f6;--ombra:#aab7dd;--paglia:#8b6746;--neve-tetto:#f5f8ff;--legno:#4a3040;--abete:#1f3a52;
+  --rosso:#b3273a;--oro:#f5bd52;--carta:#fbeed2;
+  --serif:"Noto Serif",Georgia,serif;
+}
+:root[data-cielo=buio]{
+  --n0:#121a3a;--n1:#1a244b;--n2:#222e5b;--n3:#2b386a;--n4:#35437a;--n5:#42518a;
+  --muro:#56629a;--ombra:#3c477a;--paglia:#3a2e3c;--neve-tetto:#7180b4;--legno:#1f1830;--abete:#0f1c33;
+}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+html,body{height:100%;margin:0;background:#070c22;color:#f3f5ff;font:17px/1.45 var(--serif);overflow:hidden;overscroll-behavior:none;-webkit-tap-highlight-color:transparent;user-select:none;-webkit-user-select:none}
+button,input{font:inherit;color:inherit}
+button{min-height:44px;border:0;border-radius:10px;cursor:pointer}
+:focus-visible{outline:3px solid var(--oro);outline-offset:3px}
+
+/* Villaggio */
+#villaggio{position:relative;height:100dvh;max-width:calc(100dvh*.62);margin:auto;overflow:hidden}
+#villaggio.entra-zoom{transition:transform .9s cubic-bezier(.5,0,.2,1);transform:scale(3.2)}
+.cielo{position:absolute;inset:0}
+.cielo-luna{background:linear-gradient(#0b1440,#23357c 38%,#6679bd 62%)}
+.cielo-buio{background:linear-gradient(#03050f,#0a1028 45%,#151e44 70%);opacity:0;transition:opacity 2.2s}
+[data-cielo=buio] .cielo-buio{opacity:1}
+#strati svg{position:absolute;left:-3%;top:-1.5%;width:106%;height:103%;pointer-events:none;will-change:transform;overflow:visible}
+#neve{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+h1{position:absolute;left:24px;top:calc(env(safe-area-inset-top,0px) + 28px);margin:0;font-size:27px;line-height:1.14;font-weight:600;letter-spacing:-.01em;pointer-events:none}
+#autore{position:absolute;left:24px;top:calc(env(safe-area-inset-top,0px) + 96px);margin:0;font-size:15px;line-height:1.3;color:#dbe4ff;pointer-events:none}
+#installa{position:absolute;left:24px;top:calc(env(safe-area-inset-top,0px) + 150px);padding:0 16px;background:var(--carta);color:#3b1a22}
+#messaggio{position:absolute;left:24px;right:24px;bottom:calc(env(safe-area-inset-bottom,0px) + 20px);margin:0;padding:12px 16px;border-radius:10px;background:#0a1130;text-align:center;opacity:0;transition:opacity .3s;pointer-events:none}
+#messaggio.vedi{opacity:1}
+
+.n0,.n1,.n2,.n3,.n4,.n5,.muro,.ombra,.paglia,.neve-tetto,.legno,.abete{transition:fill 2.2s}
+.n0{fill:var(--n0)}.n1{fill:var(--n1)}.n2{fill:var(--n2)}.n3{fill:var(--n3)}.n4{fill:var(--n4)}.n5{fill:var(--n5)}
+.muro{fill:var(--muro)}.ombra{fill:var(--ombra)}.paglia{fill:var(--paglia)}.neve-tetto{fill:var(--neve-tetto)}.legno{fill:var(--legno)}.abete{fill:var(--abete)}
+.stella{fill:#fff6d6}
+
+.fin{pointer-events:all;cursor:pointer;outline:none}
+.fin .tocco{fill:transparent}
+.fin .imposta{fill:var(--rosso)}
+.fin .fiore{fill:var(--oro)}
+.fin .telaio{fill:#4a2233}
+.fin .vetro{fill:#1a2757;transition:fill .8s}
+.fin .croce{stroke:#4a2233;stroke-width:1.6;opacity:.55}
+.fin .alone{fill:url(#alone);opacity:0}
+.fin text{font:700 17px var(--serif);text-anchor:middle;fill:#dfe7ff}
+.fin.pronta .vetro{fill:#ffc95c}
+.fin.pronta .alone{animation:respiro 2.6s ease-in-out infinite}
+.fin.pronta text,.fin.aperta text{fill:#4b1b12}
+.fin.aperta .vetro{fill:#ffdf94}
+.fin.aperta .alone{opacity:.5}
+.fin:focus-visible .telaio{stroke:#fff;stroke-width:3}
+.fin.trema{animation:trema .4s}
+@keyframes respiro{50%{opacity:1}}
+@keyframes trema{25%{translate:-2px 0}50%{translate:2px 0}75%{translate:-1px 0}}
+
+/* Stanza del giorno */
+#stanza{position:fixed;inset:0;display:flex;flex-direction:column;align-items:center;gap:14px;padding:calc(env(safe-area-inset-top,0px) + 10px) 16px calc(env(safe-area-inset-bottom,0px) + 14px);background:#3a1420}
+#stanza header{display:flex;align-items:center;justify-content:space-between;width:100%;max-width:560px}
+#stanza h2{margin:0;font-size:24px;font-weight:600}
+#chiudi{padding:0 14px;background:#57202f}
+.cornice{flex:0 0 auto;margin-top:auto;padding:10px;border-radius:8px;background:var(--rosso);box-shadow:inset 0 0 0 2px var(--oro),inset 0 0 0 8px #8d1c2d}
+.quadro{position:relative;width:min(calc(100vw - 52px),calc((100dvh - 300px)*.75),520px);aspect-ratio:3/4;overflow:hidden;border-radius:3px;background:#0e1740}
+.quadro>*{position:absolute;inset:0;width:100%;height:100%}
+.senza-figura{background:radial-gradient(circle at 66% 30%,#fff3c8 0 13%,#f7dd9855 14%,#2a3c86 38%,#0e1740 75%)}
+#figura{object-fit:cover;transform:scale(1.01);transition:transform 40s linear}
+#stanza.suona #figura{transform:scale(1.1)}
+#brina{touch-action:none;transition:opacity 1.3s}
+#brina.sciolta{opacity:0;pointer-events:none}
+#invito{height:auto;inset:auto 0 12%;margin:0;text-align:center;font-size:20px;color:#17255c;pointer-events:none;transition:opacity .4s}
+#invito.via{opacity:0}
+.ascolto{margin-bottom:auto;min-height:150px;align-content:start;width:100%;max-width:440px;display:grid;gap:8px;justify-items:center}
+#sciogli,#riprova{padding:0 18px;background:#57202f}
+#comandi{width:100%}
+.riga-barra{display:grid;grid-template-columns:44px minmax(0,1fr) 44px;align-items:center;gap:10px;font-size:15px;font-variant-numeric:tabular-nums}
+#totale{text-align:right}
+#barra{width:100%;height:44px;margin:0;accent-color:var(--oro)}
+.tasti{display:flex;justify-content:center;align-items:center;gap:26px}
+.tasti button{width:56px;height:56px;border-radius:50%;background:#57202f}
+#suona{width:76px;height:76px;background:var(--oro);color:#3a1420}
+#suona:disabled{opacity:.45}
+#suona svg{width:38px;height:38px;fill:currentColor}
+.i-pausa,.suona .i-play{display:none}
+.suona .i-pausa{display:inline}
+#avviso{margin:0;min-height:1.45em;font-size:15px;text-align:center}
+
+/* Soglia */
+#soglia{position:fixed;inset:0;display:grid;align-content:center;gap:14px;padding:32px max(24px,calc(50vw - 200px));background:#0b1333}
+#soglia h2,#soglia p{margin:0}
+#link{min-height:48px;padding:0 12px;border:2px solid #7489c4;border-radius:10px;background:#070c22;user-select:text;-webkit-user-select:text}
+#entra{background:var(--oro);color:#3a1420}
+
+@media(max-height:640px){#stanza{gap:8px}.quadro{width:min(calc(100vw - 52px),calc((100dvh - 270px)*.75))}}
+@media(prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation:none!important;transition-duration:.01s!important}
+  .fin.pronta .alone{opacity:.9}
+}
