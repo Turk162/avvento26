@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="it" data-cielo="luna">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="versione" content="ba21bf01ec">
+<meta name="robots" content="noindex,nofollow">
+<meta name="referrer" content="no-referrer">
+<meta name="theme-color" content="#0b1333">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' blob: data:; media-src blob:; connect-src 'self'; base-uri 'none'; form-action 'none'">
+<title>La notte prima di Natale</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icone/icona-192.png">
+<link rel="stylesheet" href="stile.5647e9cce8.css">
+<script>
+/* Aggiornamenti: separati da app.js, così funzionano anche se l'app ha un errore. */
+(function () {
+  var MIA = document.querySelector('meta[name=versione]').content, nuova = null;
+  function libero() {
+    try { return !(window.calendarioOccupato && window.calendarioOccupato()); } catch (e) { return true; }
+  }
+  function ricarica() {
+    if (!nuova || !libero()) return;
+    try {
+      // al massimo un tentativo ogni 10 minuti per versione: evita ricariche continue se la cache è indietro
+      var u = JSON.parse(sessionStorage.getItem('avvento26-ricarica') || '{}');
+      if (u.v === nuova && Date.now() - u.t < 600000) return;
+      sessionStorage.setItem('avvento26-ricarica', JSON.stringify({ v: nuova, t: Date.now() }));
+    } catch (e) { return; }
+    location.reload();
+  }
+  function controlla() {
+    if (document.visibilityState !== 'visible') return;
+    fetch('versione.json?t=' + Date.now(), { cache: 'no-store' })
+      .then(function (r) { return r.ok ? r.json() : null; })
+      .then(function (d) {
+        if (!d || !d.v) return;
+        nuova = d.v !== MIA ? d.v : null;
+        ricarica();
+      })
+      .catch(function () {});
+  }
+  window.calendarioLibero = ricarica; // l'app la chiama quando torna al villaggio
+  document.addEventListener('visibilitychange', controlla);
+  window.addEventListener('pageshow', controlla);
+  window.addEventListener('online', controlla);
+  setInterval(controlla, 300000);
+  if ('serviceWorker' in navigator) {
+    navigator.serviceWorker.register('sw.js', { updateViaCache: 'none' }).catch(function () {});
+  }
+})();
+</script>
+</head>
+<body>
+<main id="villaggio" aria-label="Il villaggio di Dikan'ka, con le 24 finestre">
+  <div class="cielo cielo-luna"></div>
+  <div class="cielo cielo-buio"></div>
+  <div id="strati"></div>
+  <canvas id="neve" aria-hidden="true"></canvas>
+  <h1>La notte prima<br>di Natale</h1>
+  <button id="installa" type="button" hidden>Installa sul telefono</button>
+  <p id="messaggio" role="status"></p>
+</main>
+
+<section id="stanza" role="dialog" aria-modal="true" aria-labelledby="nome-giorno" hidden>
+  <header>
+    <h2 id="nome-giorno">Giorno 1</h2>
+    <button id="chiudi" type="button">Villaggio</button>
+  </header>
+  <div class="cornice">
+    <div class="quadro">
+      <div class="senza-figura" aria-hidden="true"></div>
+      <img id="figura" alt="" hidden>
+      <canvas id="brina" aria-hidden="true"></canvas>
+      <p id="invito">Passa il dito sul vetro</p>
+    </div>
+  </div>
+  <div class="ascolto">
+    <button id="sciogli" type="button">Sciogli la brina</button>
+    <div id="comandi" hidden>
+      <div class="riga-barra">
+        <span id="ora">0:00</span>
+        <input id="barra" type="range" min="0" max="1000" value="0" aria-label="Punto del racconto">
+        <span id="totale">0:00</span>
+      </div>
+      <div class="tasti">
+        <button id="indietro" type="button" aria-label="Indietro di 15 secondi">−15</button>
+        <button id="suona" type="button" aria-label="Ascolta" disabled>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path class="i-play" d="M8 5v14l11-7z"/><path class="i-pausa" d="M7 5h4v14H7zM13 5h4v14h-4z"/></svg>
+        </button>
+        <button id="avanti" type="button" aria-label="Avanti di 15 secondi">+15</button>
+      </div>
+    </div>
+    <p id="avviso" role="status"></p>
+    <button id="riprova" type="button" hidden>Riprova</button>
+  </div>
+  <audio id="voce" preload="auto"></audio>
+</section>
+
+<section id="soglia" hidden>
+  <h2>La porta è chiusa</h2>
+  <p>Apri il calendario con il link che hai ricevuto, oppure incollalo qui.</p>
+  <label for="link">Link personale</label>
+  <input id="link" type="text" autocomplete="off" autocapitalize="off" spellcheck="false">
+  <button id="entra" type="button">Entra</button>
+  <p id="errore-link" role="alert"></p>
+</section>
+
+<script type="application/json" id="catalogo">{"giorni":{"1":{"audio":{"f":"01-audio-20b3406d0b.bin","n":6628067,"t":"audio/mpeg"}},"2":{"audio":{"f":"02-audio-714ecd3a0f.bin","n":5830601,"t":"audio/mpeg"}},"3":{"audio":{"f":"03-audio-ca36f6bf6d.bin","n":6209899,"t":"audio/mpeg"}},"4":{"audio":{"f":"04-audio-e7e6ac03eb.bin","n":6567254,"t":"audio/mpeg"}},"5":{"audio":{"f":"05-audio-f0c1ffcbeb.bin","n":6522742,"t":"audio/mpeg"}},"6":{"audio":{"f":"06-audio-f0068471e5.bin","n":10290017,"t":"audio/mpeg"}},"7":{"audio":{"f":"07-audio-4e076ccc1b.bin","n":6087646,"t":"audio/mpeg"}},"8":{"audio":{"f":"08-audio-7060fa8df2.bin","n":6049403,"t":"audio/mpeg"}},"9":{"audio":{"f":"09-audio-8c1d53afb4.bin","n":6710196,"t":"audio/mpeg"}},"10":{"audio":{"f":"10-audio-3e34030384.bin","n":5697690,"t":"audio/mpeg"}},"11":{"audio":{"f":"11-audio-53ec8cebb7.bin","n":6350333,"t":"audio/mpeg"}},"12":{"audio":{"f":"12-audio-540371365d.bin","n":6400489,"t":"audio/mpeg"}},"13":{"audio":{"f":"13-audio-6dbd35b1e4.bin","n":4430020,"t":"audio/mpeg"}},"14":{"audio":{"f":"14-audio-9b2ea134e7.bin","n":8190399,"t":"audio/mpeg"}},"15":{"audio":{"f":"15-audio-0a1af98b35.bin","n":10543300,"t":"audio/mpeg"}},"16":{"audio":{"f":"16-audio-a3988cf3d0.bin","n":5921507,"t":"audio/mpeg"}},"17":{"audio":{"f":"17-audio-592a82b3d7.bin","n":6003009,"t":"audio/mpeg"}},"18":{"audio":{"f":"18-audio-9fc4a4fa65.bin","n":5384848,"t":"audio/mpeg"}},"19":{"audio":{"f":"19-audio-42c4a20133.bin","n":7315192,"t":"audio/mpeg"}},"20":{"audio":{"f":"20-audio-bd192703de.bin","n":5903326,"t":"audio/mpeg"}},"21":{"audio":{"f":"21-audio-aaac6a635b.bin","n":5798000,"t":"audio/mpeg"}},"22":{"audio":{"f":"22-audio-5e391e2c78.bin","n":5705840,"t":"audio/mpeg"}},"23":{"audio":{"f":"23-audio-f441691cbc.bin","n":5958497,"t":"audio/mpeg"}},"24":{"audio":{"f":"24-audio-458d800deb.bin","n":6802356,"t":"audio/mpeg"}}},"prova":"QdA87s0K1SfcHRorJvBHPPbJgofFhdIWxCDuvka0AWfwRZA="}</script>
+<script src="app.10247cd744.js"></script>
+</body>
+</html>
